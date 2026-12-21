@@ -1,0 +1,56 @@
+:root {
+  /* Brand palette — no yellow or orange */
+  --color-teal: #249595;
+  --color-teal-dark: #1d7a7a;
+  --color-teal-hover: #3f9393;
+  --color-ocean-blue: #2c78a7;
+  --color-ocean-blue-dark: #225f85;
+  --color-clinical-grey: #f2f5f5;
+  --color-surface-white: #ffffff;
+  --color-hairline: #d8e0e0;
+  --color-ribbon: rgba(36, 149, 149, 0.12);
+  --color-text: #11181c;
+  --color-text-muted: #526067;
+  --color-text-on-dark: #f2f5f5;
+
+  /* Typography */
+  --font-display: 'Helvetica Neue', 'Etna Sans Serif', Arial, sans-serif;
+  --font-body: 'Helvetica World', Helvetica, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.35rem, 4.4vw, 3.9rem);
+  --text-h2: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Layout & spacing */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --section-pad-y: clamp(3.5rem, 6vw, 5.5rem);
+  --section-pad-y-tight: clamp(2.5rem, 4vw, 3.5rem);
+  --nav-height: 68px;
+
+  /* Swiss-editorial geometry: crisp 0 / 2px corners only */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+
+  /* Motion */
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --tilt-max: 3deg;
+
+  /* Layering */
+  --z-base: 1;
+  --z-sticky: 1000;
+  --z-backdrop: 1100;
+  --z-drawer: 1200;
+  --z-toast: 1300;
+  --z-skip: 1400;
+}

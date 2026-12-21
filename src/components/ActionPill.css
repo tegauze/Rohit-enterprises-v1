@@ -1,0 +1,102 @@
+.action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 44px;
+  padding: 0 4px 0 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.action-pill:active {
+  transform: translateY(1px);
+}
+
+.action-pill__text {
+  display: inline-block;
+}
+
+.action-pill__badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: #249595;
+  transition: transform var(--transition-fast);
+}
+
+/* Primary */
+.action-pill--primary {
+  background: #249595;
+  color: #ffffff;
+}
+
+.action-pill--primary:hover {
+  background: var(--color-teal-dark);
+}
+
+.action-pill--primary:hover .action-pill__badge {
+  transform: translateX(2px);
+}
+
+/* Back */
+.action-pill--back {
+  padding: 0 18px 0 4px;
+  background: #249595;
+  color: #ffffff;
+}
+
+.action-pill--back .action-pill__badge {
+  background: #ffffff;
+  color: #249595;
+}
+
+.action-pill--back:hover {
+  background: var(--color-teal-dark);
+}
+
+.action-pill--back:hover .action-pill__badge {
+  transform: translateX(-2px);
+}
+
+/* Inverted — secondary actions on light surfaces */
+.action-pill--inverted {
+  border: 1px solid var(--color-hairline);
+  background: var(--color-clinical-grey);
+  color: var(--color-teal-dark);
+}
+
+.action-pill--inverted:hover {
+  background: #e7eeee;
+  border-color: #c6d4d4;
+}
+
+.action-pill--inverted:hover .action-pill__badge {
+  transform: translateX(2px);
+}
+
+.action-pill:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.action-pill--primary:focus-visible,
+.action-pill--back:focus-visible {
+  outline-color: var(--color-ocean-blue-dark);
+}

@@ -1,0 +1,30 @@
+.square-chevron-btn {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-teal);
+  color: #ffffff;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.square-chevron-btn:hover:not(:disabled) {
+  background: var(--color-teal-dark);
+}
+
+.square-chevron-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.square-chevron-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.square-chevron-btn:focus-visible {
+  outline: 2px solid var(--color-ocean-blue-dark);
+  outline-offset: 2px;
+}

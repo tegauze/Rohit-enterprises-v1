@@ -1,0 +1,23 @@
+.structural-divider {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  background: var(--color-ribbon);
+  overflow: hidden;
+}
+
+.structural-divider__marker {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 10px;
+  background: var(--color-text);
+}
+
+.structural-divider__marker--left {
+  left: 0;
+}
+
+.structural-divider__marker--right {
+  right: 0;
+}
