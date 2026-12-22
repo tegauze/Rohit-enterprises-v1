@@ -14,12 +14,14 @@ import Contact from './pages/Contact';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import Policy from './pages/Policy';
+import ProductDetail from './pages/ProductDetail';
 import Products from './pages/Products';
 import Resources from './pages/Resources';
+import { PRODUCT_BY_SLUG } from './data/siteConfig';
 
 const PAGE_TITLES = {
-  '/': 'Rohit Enterprises | Medical Textile Manufacturer, Rajapalayam',
-  '/about': 'About Rohit Enterprises | Medical Textile Manufacturing Since 2014',
+  '/': 'Rohit Enterprises | Medical Textile Converting, Rajapalayam',
+  '/about': 'About Rohit Enterprises | Medical Textile Converting Since 2014',
   '/products': 'Products | Gauze, Cotton, Bandages & Kits — Rohit Enterprises',
   '/resources': 'Resources & Standards | Rohit Enterprises',
   '/contact': 'Contact & Bulk Quotes | Rohit Enterprises',
@@ -28,11 +30,23 @@ const PAGE_TITLES = {
 
 const NOT_FOUND_TITLE = 'Page Not Found (404) | Rohit Enterprises';
 
+function getPageTitle(pathname) {
+  if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
+  if (pathname.startsWith('/products/')) {
+    const slug = pathname.slice('/products/'.length).replace(/\/+$/, '');
+    const product = PRODUCT_BY_SLUG.get(slug);
+    if (product) {
+      return `${product.name} | Specifications — Rohit Enterprises`;
+    }
+  }
+  return NOT_FOUND_TITLE;
+}
+
 function RouteEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    document.title = PAGE_TITLES[pathname] || NOT_FOUND_TITLE;
+    document.title = getPageTitle(pathname);
   }, [pathname]);
 
   useEffect(() => {
@@ -70,6 +84,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/products/:slug" element={<ProductDetail />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/policy" element={<Policy />} />

@@ -1,4 +1,5 @@
 import ActionPill from '../components/ActionPill';
+import { TOTAL_SKUS } from '../data/siteConfig';
 import './NotFound.css';
 
 export default function NotFound() {
@@ -30,7 +31,7 @@ export default function NotFound() {
               Back to Home
             </ActionPill>
             <ActionPill variant="inverted" to="/products">
-              Browse 22 SKUs
+              Browse {TOTAL_SKUS} SKUs
             </ActionPill>
             <ActionPill variant="inverted" to="/contact">
               Contact / Enquiry
@@ -45,7 +46,7 @@ export default function NotFound() {
           </div>
           <div>
             <dt>Standards</dt>
-            <dd>IS / BP / EN 14079</dd>
+            <dd>IS / BP / EN 14079 (on enquiry)</dd>
           </div>
           <div>
             <dt>Dispatch</dt>

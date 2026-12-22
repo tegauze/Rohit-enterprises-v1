@@ -166,7 +166,7 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--color-teal-dark);
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: var(--font-mono);
 }
 
 .quote-item__remove {
@@ -281,35 +281,43 @@
 }
 
 .drawer-action {
-  height: 46px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   border: 1px solid var(--color-ocean-blue);
   border-radius: var(--radius-sm);
   background: var(--color-surface-white);
   color: var(--color-ocean-blue);
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.drawer-action:hover {
+.drawer-action:hover:not(:disabled) {
   background: var(--color-clinical-grey);
+}
+
+.drawer-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: var(--color-hairline);
+  color: var(--color-text-muted);
 }
 
 .drawer-action--primary {
   grid-column: 1 / -1;
-  border-color: var(--color-teal);
-  background: var(--color-teal);
+  border-color: var(--color-teal-dark);
+  background: var(--color-teal-dark);
   color: #ffffff;
 }
 
-.drawer-action--primary:hover {
-  background: var(--color-teal-dark);
-  border-color: var(--color-teal-dark);
+.drawer-action--primary:hover:not(:disabled) {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
 }
 
 .drawer-action:focus-visible {
@@ -319,10 +327,10 @@
 
 .quote-toast {
   position: fixed;
-  top: 96px;
+  top: calc(var(--nav-height) + 16px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 120;
+  z-index: var(--z-toast);
   max-width: min(92vw, 460px);
   padding: 0.75rem 1.1rem;
   border-radius: var(--radius-sm);

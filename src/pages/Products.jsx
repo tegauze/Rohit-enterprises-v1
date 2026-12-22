@@ -1,13 +1,19 @@
 import { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import ActionPill from '../components/ActionPill';
 import ProductImageSlot from '../components/ProductImageSlot';
 import { useQuote } from '../context/QuoteContext';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/siteConfig';
-import { TECHNICAL_SPEC_FIELDS, getTechnicalSpecs } from '../data/products';
+import {
+  PRODUCTS,
+  PRODUCT_CATEGORIES,
+  TOTAL_CATEGORIES,
+  TOTAL_SKUS,
+} from '../data/siteConfig';
+import { getTechnicalSpecs } from '../data/products';
 import './Products.css';
 
-const TOTAL_SKUS = PRODUCTS.reduce((sum, product) => sum + product.skus.length, 0);
+const VALID_CATEGORY_IDS = new Set(PRODUCT_CATEGORIES.map((c) => c.id));
 
 function PlusIcon() {
   return (
@@ -71,10 +77,22 @@ function TableIcon() {
 }
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const paramCategory = searchParams.get('category');
+  const activeCategory = VALID_CATEGORY_IDS.has(paramCategory)
+    ? paramCategory
+    : 'all';
   const [view, setView] = useState('grid');
   const { addItem } = useQuote();
   useScrollReveal([view, activeCategory]);
+
+  function handleSelectCategory(categoryId) {
+    if (categoryId === 'all') {
+      setSearchParams({}, { replace: true });
+    } else {
+      setSearchParams({ category: categoryId }, { replace: true });
+    }
+  }
 
   const filteredProducts = useMemo(
     () =>
@@ -94,22 +112,22 @@ export default function Products() {
       <section className="page-hero catalog-hero">
         <div className="container page-hero__inner">
           <div className="page-hero__copy">
-            <p className="eyebrow">Product catalog</p>
-            <h1>Medical textiles, specified SKU by SKU.</h1>
+            <p className="eyebrow">Product catalogue</p>
+            <h1>Medical textiles, organized for quick comparison.</h1>
             <p>
-              Filter by product family, compare composition, mesh, sterilization,
-              and packing in a card grid or spec table, then add any SKU to your
-              quote list for a bulk enquiry.
+              Filter by category, scan key parameters, and open any product page for
+              its full specification table and SKU options. Add SKUs directly to your
+              quote list for email enquiry.
             </p>
           </div>
-          <div className="catalog-hero__counts" aria-label="Catalog summary">
+          <div className="catalog-hero__counts" aria-label="Catalogue summary">
             <div>
-              <strong>{PRODUCTS.length}</strong>
+              <strong>{TOTAL_CATEGORIES}</strong>
               <span>Categories</span>
             </div>
             <div>
               <strong>{TOTAL_SKUS}</strong>
-              <span>Primary SKUs</span>
+              <span>Reference SKUs</span>
             </div>
           </div>
         </div>
@@ -118,7 +136,7 @@ export default function Products() {
       <section className="section catalog" aria-labelledby="catalog-title">
         <div className="container">
           <h2 id="catalog-title" className="sr-only">
-            Medical textile product catalog
+            Medical textile product catalogue
           </h2>
 
           <div className="catalog__toolbar">
@@ -138,7 +156,7 @@ export default function Products() {
                     aria-label={`${category.label}, ${count} ${
                       count === 1 ? 'product' : 'products'
                     }`}
-                    onClick={() => setActiveCategory(category.id)}
+                    onClick={() => handleSelectCategory(category.id)}
                   >
                     {category.label}
                     <span className="filter-pill__count" aria-hidden="true">
@@ -149,7 +167,7 @@ export default function Products() {
               })}
             </div>
 
-            <div className="view-toggle" role="group" aria-label="Catalog view">
+            <div className="view-toggle" role="group" aria-label="Catalogue view">
               <button
                 type="button"
                 className={`view-toggle__btn${view === 'grid' ? ' view-toggle__btn--active' : ''}`}
@@ -157,7 +175,7 @@ export default function Products() {
                 onClick={() => setView('grid')}
               >
                 <GridIcon />
-                Card grid
+                Cards
               </button>
               <button
                 type="button"
@@ -166,72 +184,75 @@ export default function Products() {
                 onClick={() => setView('table')}
               >
                 <TableIcon />
-                Spec table
+                Table
               </button>
             </div>
           </div>
 
           <p className="catalog__meta" role="status" aria-live="polite">
             Showing {filteredProducts.length}{' '}
-            {filteredProducts.length === 1 ? 'category' : 'categories'} ·{' '}
-            {visibleSkuCount} {visibleSkuCount === 1 ? 'SKU' : 'SKUs'} · 7 technical
-            fields per product
+            {filteredProducts.length === 1 ? 'product' : 'products'} ·{' '}
+            {visibleSkuCount} reference {visibleSkuCount === 1 ? 'SKU' : 'SKUs'}
           </p>
 
           {view === 'grid' ? (
-            <div className="catalog-grid" data-reveal>
+            <div className="catalog-grid">
               {filteredProducts.map((product) => {
-                const specs = getTechnicalSpecs(product.slug);
+                const primarySku = product.skus[0];
+                const keySpecs = (product.cardSpecs || []).slice(0, 3);
                 return (
                   <article className="catalog-card" key={product.slug}>
-                    <ProductImageSlot
-                      slug={product.slug}
-                      alt={`${product.name} — medical textile product`}
-                      className="catalog-card__media"
-                    />
+                    <Link
+                      to={`/products/${product.slug}`}
+                      className="catalog-card__media-link"
+                      aria-label={`View full specifications for ${product.name}`}
+                    >
+                      <ProductImageSlot
+                        image={product.image}
+                        slug={product.slug}
+                        alt={`${product.name} — medical textile product`}
+                        className="catalog-card__media"
+                      />
+                    </Link>
+
                     <div className="catalog-card__body">
                       <p className="catalog-card__category">{product.categoryLabel}</p>
-                      <h3>{product.name}</h3>
-                      <p className="catalog-card__spec">{product.keySpec}</p>
+                      <h3>
+                        <Link to={`/products/${product.slug}`}>{product.name}</Link>
+                      </h3>
                       <p className="catalog-card__summary">{product.summary}</p>
 
-                      <dl
-                        className="catalog-card__tech"
-                        aria-label={`${product.name} technical specifications`}
-                      >
-                        {TECHNICAL_SPEC_FIELDS.map((field) => (
-                          <div className="catalog-card__tech-row" key={field.key}>
-                            <dt>{field.label}</dt>
-                            <dd>{specs[field.key]}</dd>
-                          </div>
-                        ))}
-                      </dl>
-
-                      <ul
-                        className="catalog-card__skus"
-                        aria-label={`${product.name} SKUs`}
-                      >
-                        {product.skus.map((sku) => (
-                          <li className="catalog-sku" key={sku.code}>
-                            <div className="catalog-sku__info">
-                              <span className="catalog-sku__code">{sku.code}</span>
-                              <span className="catalog-sku__variant">{sku.variant}</span>
-                              <span className="catalog-sku__packing">
-                                {sku.packing} · {sku.unit}
-                              </span>
+                      {keySpecs.length > 0 ? (
+                        <dl
+                          className="catalog-card__specs"
+                          aria-label={`${product.name} key specifications`}
+                        >
+                          {keySpecs.map((item) => (
+                            <div className="catalog-card__spec-row" key={item.label}>
+                              <dt>{item.label}</dt>
+                              <dd>{item.value}</dd>
                             </div>
-                            <button
-                              type="button"
-                              className="add-quote-btn"
-                              onClick={() => addItem(product, sku)}
-                              aria-label={`Add ${product.name}, SKU ${sku.code}, to quote list`}
-                            >
-                              <PlusIcon />
-                              Add to Quote
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
+                          ))}
+                        </dl>
+                      ) : null}
+
+                      <div className="catalog-card__actions">
+                        <Link
+                          to={`/products/${product.slug}`}
+                          className="catalog-card__detail-btn"
+                        >
+                          View Specifications <span aria-hidden="true">→</span>
+                        </Link>
+                        <button
+                          type="button"
+                          className="add-quote-btn"
+                          onClick={() => addItem(product, primarySku)}
+                          aria-label={`Add ${product.name}, SKU ${primarySku.code}, to quote list`}
+                        >
+                          <PlusIcon />
+                          Add to Quote
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
@@ -243,25 +264,20 @@ export default function Products() {
               role="region"
               aria-label="Product SKU specification table"
               tabIndex={0}
-              data-reveal
             >
               <table className="spec-table catalog-table">
                 <caption className="sr-only">
-                  Product SKUs with variants, technical specifications, packing, units,
-                  and add to quote actions
+                  Reference product SKUs with variants, packing, units, and add to
+                  quote actions
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">Product</th>
                     <th scope="col">SKU</th>
                     <th scope="col">Variant</th>
-                    {TECHNICAL_SPEC_FIELDS.map((field) => (
-                      <th scope="col" key={field.key}>
-                        {field.label}
-                      </th>
-                    ))}
-                    <th scope="col">Packing</th>
-                    <th scope="col">Unit &amp; note</th>
+                    <th scope="col">Referenced standard</th>
+                    <th scope="col">Packing (indicative)</th>
+                    <th scope="col">Unit</th>
                     <th scope="col">Quote</th>
                   </tr>
                 </thead>
@@ -271,7 +287,12 @@ export default function Products() {
                     return product.skus.map((sku) => (
                       <tr key={`${product.slug}:${sku.code}`}>
                         <th scope="row">
-                          <span className="catalog-table__product">{product.name}</span>
+                          <Link
+                            to={`/products/${product.slug}`}
+                            className="catalog-table__product"
+                          >
+                            {product.name}
+                          </Link>
                           <span className="catalog-table__category">
                             {product.categoryLabel}
                           </span>
@@ -280,11 +301,7 @@ export default function Products() {
                           <code className="catalog-table__code">{sku.code}</code>
                         </td>
                         <td>{sku.variant}</td>
-                        {TECHNICAL_SPEC_FIELDS.map((field) => (
-                          <td className="catalog-table__spec" key={field.key}>
-                            {specs[field.key]}
-                          </td>
-                        ))}
+                        <td className="catalog-table__standard">{specs.standards}</td>
                         <td>{sku.packing}</td>
                         <td>
                           <span className="catalog-table__unit">{sku.unit}</span>
@@ -308,6 +325,12 @@ export default function Products() {
               </table>
             </div>
           )}
+
+          <p className="catalog__footnote">
+            *Standards alignment, exact sizes, ply/mesh/GSM, sterilization options,
+            packing counts, MOQ, and lead times are confirmed against buyer
+            specification during enquiry and sampling.
+          </p>
         </div>
       </section>
 
@@ -321,8 +344,7 @@ export default function Products() {
               </h2>
               <p>
                 Share your target specification, packing format, and destination port.
-                We confirm sampling, private-label artwork, and bulk production before
-                quotation.
+                We confirm feasibility, sampling, and pricing before production.
               </p>
             </div>
             <ActionPill variant="primary" to="/contact">

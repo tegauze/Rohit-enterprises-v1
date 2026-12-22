@@ -6,7 +6,6 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
@@ -14,7 +13,6 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  overflow-x: hidden;
   overflow-x: clip;
   background: var(--color-surface-white);
   color: var(--color-text);
@@ -31,7 +29,7 @@ body.quote-drawer-open {
 }
 
 :focus-visible {
-  outline: 2px solid #249595;
+  outline: 2px solid var(--color-teal);
   outline-offset: 2px;
 }
 
@@ -56,8 +54,8 @@ h6 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   text-wrap: balance;
 }
@@ -150,12 +148,12 @@ section,
 
 .eyebrow {
   display: block;
-  margin-bottom: 0.95rem;
-  color: var(--color-teal);
+  margin-bottom: 0.75rem;
+  color: var(--color-teal-dark);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
-  line-height: 1.5;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -198,22 +196,13 @@ section,
   outline: none;
 }
 
-/* Subtle 3D hover tilt — applied only to the Home hero frame and featured product frames */
-.tilt-3d {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-style: preserve-3d;
-}
-
-/* Clean scroll reveal — opacity + 12px translate via IntersectionObserver */
+/* Clean scroll reveal — subtle opacity + translate via IntersectionObserver */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s ease-out,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.4s ease-out,
+    transform 0.4s var(--ease-swiss);
 }
 
 [data-reveal].is-revealed {
@@ -227,11 +216,11 @@ section,
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 38px;
-  padding: 0 14px;
-  border: 1px solid var(--color-teal);
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--color-teal-dark);
   border-radius: var(--radius-sm);
-  background: var(--color-teal);
+  background: var(--color-teal-dark);
   color: #ffffff;
   font-family: var(--font-body);
   font-size: 0.8125rem;
@@ -245,12 +234,18 @@ section,
 }
 
 .add-quote-btn:hover {
-  background: var(--color-teal-dark);
-  border-color: var(--color-teal-dark);
+  background: var(--color-teal);
+  border-color: var(--color-teal);
 }
 
 .add-quote-btn:active {
   transform: translateY(1px);
+}
+
+.add-quote-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .add-quote-btn:focus-visible {
@@ -386,11 +381,6 @@ section,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .tilt-3d {
-    transform: none;
-    transition: none;
   }
 
   [data-reveal] {

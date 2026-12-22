@@ -3,9 +3,12 @@ import ActionPill from '../components/ActionPill';
 import StructuralDivider from '../components/StructuralDivider';
 import {
   BRAND,
+  CONTACT,
   INFRASTRUCTURE_ROWS,
-  REGULATORY_PLACEHOLDER,
+  REGULATORY_STATUS,
   TIMELINE,
+  TOTAL_CATEGORIES,
+  TOTAL_SKUS,
 } from '../data/siteConfig';
 import './About.css';
 
@@ -40,9 +43,10 @@ export default function About() {
               {BRAND.founded}.
             </h1>
             <p>
-              We are a Rajapalayam-based converter and exporter of absorbent cotton
-              and medical textiles, supplying hospitals, distributors, and private-label
-              partners with gauze, bandages, cotton wool, jumbo rolls, and procedure kits.
+              We are a Rajapalayam-based converter and supplier of absorbent cotton
+              and medical textiles, serving hospitals, distributors, and private-label
+              partners across gauze dressings, bandages, cotton wool, cotton balls,
+              jumbo rolls, and custom procedure kits.
             </p>
           </div>
           <ActionPill variant="primary" to="/products">
@@ -59,9 +63,9 @@ export default function About() {
               <p className="eyebrow">Our timeline</p>
               <h2 id="timeline-title">From a micro-enterprise to an export-ready converter.</h2>
               <p>
-                Rohit Enterprises was founded with a focus on absorbent cotton and
-                gauze converting. The range now spans eight medical textile categories
-                backed by buyer-specification sampling and export packing.
+                Rohit Enterprises was founded in Rajapalayam with a focus on absorbent
+                cotton and gauze converting. The enquiry range spans {TOTAL_CATEGORIES}{' '}
+                product categories, confirmed against buyer specifications.
               </p>
             </div>
           </div>
@@ -134,22 +138,23 @@ export default function About() {
         <div className="container about-regulatory__grid">
           <div className="about-regulatory__intro">
             <p className="eyebrow">Regulatory &amp; licenses</p>
-            <h2 id="regulatory-title">Verified compliance details go here.</h2>
+            <h2 id="regulatory-title">Documentation provided on verification.</h2>
             <p>
-              License numbers, registrations, and formal compliance statements are
-              intentionally left as placeholders until the verified records are supplied
-              by the company.
+              License numbers, registrations, and formal compliance certificates are
+              shared directly with buyers once confirmed for the target product and
+              market.
             </p>
           </div>
 
           <div className="regulatory-callout">
-            <h3>{REGULATORY_PLACEHOLDER.label}</h3>
-            {REGULATORY_PLACEHOLDER.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 36)}>{paragraph}</p>
-            ))}
+            <h3>{REGULATORY_STATUS.label}</h3>
+            <p>{REGULATORY_STATUS.summary}</p>
+            <p>{REGULATORY_STATUS.details}</p>
             <p className="regulatory-callout__note">
-              Internal note: Replace this Lorem Ipsum block with verified license and
-              regulatory details before publication.
+              Contact:{' '}
+              <a href={`mailto:${CONTACT.emails.work}`} className="text-link">
+                {CONTACT.emails.work}
+              </a>
             </p>
           </div>
         </div>
@@ -162,8 +167,8 @@ export default function About() {
               <p className="eyebrow">Work with us</p>
               <h2 id="about-cta-title">Review the range, then send your specification.</h2>
               <p>
-                Compare primary SKUs across all eight categories or share your sizes,
-                ply, packing, and destination port for a bulk quotation.
+                Compare reference SKUs across all {TOTAL_CATEGORIES} categories or
+                share your sizes, ply, packing, and destination port for a quotation.
               </p>
             </div>
             <div className="about-cta__actions">
@@ -171,7 +176,7 @@ export default function About() {
                 Request Bulk Quote
               </ActionPill>
               <Link to="/products" className="text-link about-cta__link">
-                Compare 22 SKUs
+                Compare {TOTAL_SKUS} SKUs
                 <ArrowRightIcon />
               </Link>
             </div>

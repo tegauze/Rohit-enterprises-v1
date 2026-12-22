@@ -21,7 +21,7 @@ export default function Footer() {
             </span>
           </Link>
           <p>
-            International-grade medical textile manufacturing from Rajapalayam, Tamil
+            Medical textile converting and B2B supply from Rajapalayam, Tamil
             Nadu. Gauze, cotton, bandages, procedure kits, and private-label programs
             since {BRAND.founded}.
           </p>
@@ -79,7 +79,9 @@ export default function Footer() {
               </a>{' '}
               <span className="site-footer__role">careers</span>
             </li>
-            <li className="site-footer__phone">Phone: {CONTACT.phone}</li>
+            <li className="site-footer__phone">
+              Phone: {CONTACT.phoneDisplay}
+            </li>
           </ul>
           <p className="site-footer__routing">
             Mail routing via Zoho Mail for {BRAND.domain}.

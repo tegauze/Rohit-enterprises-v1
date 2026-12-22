@@ -5,11 +5,23 @@ export const BRAND = {
   location: 'Rajapalayam, Tamil Nadu, India',
   hsn: '3005',
   positioning:
-    'International-grade medical textile manufacturing from Rajapalayam, Tamil Nadu.',
+    'Medical textile converting and B2B supply from Rajapalayam, Tamil Nadu.',
 };
 
+// Replace placeholders with verified contact numbers when confirmed.
 export const PHONE_NUMBER = '[UPDATE_PHONE_NUMBER]';
 export const WHATSAPP_NUMBER = '[UPDATE_WHATSAPP_NUMBER]';
+
+function isConfiguredContact(value) {
+  return (
+    typeof value === 'string' &&
+    value.trim().length > 0 &&
+    !value.includes('[UPDATE_')
+  );
+}
+
+export const HAS_VALID_PHONE = isConfiguredContact(PHONE_NUMBER);
+export const HAS_VALID_WHATSAPP = isConfiguredContact(WHATSAPP_NUMBER);
 
 export const CONTACT = {
   addressLines: [
@@ -25,7 +37,11 @@ export const CONTACT = {
     hr: 'hr@rohitenterprises.co',
   },
   phone: PHONE_NUMBER,
+  phoneDisplay: HAS_VALID_PHONE ? PHONE_NUMBER : 'Available on request via email',
   whatsapp: WHATSAPP_NUMBER,
+  whatsappDisplay: HAS_VALID_WHATSAPP
+    ? WHATSAPP_NUMBER
+    : 'Pending confirmation — please use email',
   mailRoutingNote:
     'Enquiries are routed through Zoho Mail for rohitenterprises.co. Quote requests go to work@rohitenterprises.co, general enquiries to info@rohitenterprises.co, and careers to hr@rohitenterprises.co.',
 };
@@ -38,46 +54,60 @@ export const PRODUCT_CATEGORIES = [
   { id: 'procedure-kits', label: 'Procedure Kits' },
 ];
 
+/**
+ * Product catalogue records.
+ *
+ * image: Set to an exact path under /public/images/ ONLY when a verified
+ *        photograph of that specific product exists. Leave null to render
+ *        a clean neutral placeholder without triggering 404 errors.
+ */
 export const PRODUCTS = [
   {
     slug: 'gauze-pads',
     name: 'Gauze Pads',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: '/images/product-gauze-pads.jpg',
-    keySpec: 'IS 758 / BP / EN 14079 spec-aligned · X-ray detectable option',
-    summary:
-      'Multi-ply absorbent gauze pads cut and folded to clean edges for wound dressing, theatre packs, and private-label lines.',
-    description:
-      'Manufactured from bleached absorbent cotton gauze with consistent ply, thread count, and finish. Available sterile or non-sterile, with an X-ray detectable option for theatre and post-procedure visibility.',
-    highlights: [
-      '8, 12, and 16 ply constructions',
-      'Sterile and non-sterile packing formats',
-      'X-ray detectable option on selected sizes',
-      'Private-label pouch and carton artwork supported',
+    image: '/images/product-gauze-pads.png',
+    keySpec: 'Multi-ply folded gauze pads · sterile/non-sterile on enquiry',
+    cardSpecs: [
+      { label: 'Format', value: '8 / 12 / 16 ply reference' },
+      { label: 'Options', value: 'X-ray detectable — confirm' },
+      { label: 'Alignment', value: 'IS 758 / BP / EN 14079*' },
     ],
-    standards: ['IS 758', 'BP', 'EN 14079'],
+    summary:
+      'Multi-ply absorbent gauze pads cut and folded for wound dressing, procedure packs, and distributor lines.',
+    description:
+      'Folded absorbent cotton gauze pads supplied against approved buyer specification. Exact thread count, ply, sterilization method, X-ray detectable options, and packing configurations are confirmed during enquiry and sampling.',
+    highlights: [
+      'Multiple size and ply enquiry options (e.g., 7.5 × 7.5 cm, 10 × 10 cm)',
+      'Folded edges for clean handling',
+      'Sterile or non-sterile packing confirmed per order',
+      'Private-label pouch and carton marking available on enquiry',
+    ],
+    standards: ['IS 758*', 'BP*', 'EN 14079*'],
+    verificationNote:
+      'Standards alignment, sterilization method, X-ray detectable thread specification, exact packing counts, MOQ, and lead time are confirmed in writing per quotation.',
     skus: [
       {
         code: 'RG-GP-1010-08',
-        variant: '10 × 10 cm · 8 ply · sterile',
-        packing: '1 pc per peel pouch, 100 pouches per box',
+        variant: '10 × 10 cm · 8 ply (reference)',
+        packing: '1 pc/pouch, 100/box (indicative — confirm)',
         unit: 'Box of 100 pouches',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-GP-075075-12',
-        variant: '7.5 × 7.5 cm · 12 ply · non-sterile',
-        packing: '50 pads per pack, 20 packs per case',
+        variant: '7.5 × 7.5 cm · 12 ply (reference)',
+        packing: '50 pads/pack, 20 packs/case (indicative — confirm)',
         unit: 'Case of 20 packs',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-GP-1010-08-XR',
-        variant: '10 × 10 cm · 8 ply · X-ray detectable',
-        packing: '1 pc per peel pouch, 50 pouches per box',
+        variant: '10 × 10 cm · 8 ply · X-ray option',
+        packing: '1 pc/pouch, 50/box (indicative — confirm)',
         unit: 'Box of 50 pouches',
-        moqNote: 'X-ray detectable option',
+        moqNote: 'Confirm availability',
       },
     ],
   },
@@ -86,40 +116,47 @@ export const PRODUCTS = [
     name: 'Gauze Swabs',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: '/images/product-gauze-swabs.jpg',
-    keySpec: '8 / 12 / 16 ply · X-ray detectable option',
-    summary:
-      'Folded gauze swabs with tucked edges for wound cleaning, preparation, and procedural trays in hospitals and clinics.',
-    description:
-      'Available in 8, 12, and 16 ply with folded-in edges to reduce loose threads while in use. Supplied sterile or non-sterile with an X-ray detectable option for high-dependency and theatre use.',
-    highlights: [
-      '8 / 12 / 16 ply range',
-      'Folded edges for cleaner handling',
-      'Sterile and non-sterile formats',
-      'X-ray detectable option available',
+    image: '/images/product-gauze-swabs.png',
+    keySpec: 'Folded gauze swabs · tucked edges · sizes on enquiry',
+    cardSpecs: [
+      { label: 'Format', value: 'Folded swabs (8/12/16 ply*)' },
+      { label: 'Options', value: 'X-ray detectable — confirm' },
+      { label: 'Alignment', value: 'IS 758 / BP / EN 14079*' },
     ],
-    standards: ['IS 758', 'BP', 'EN 14079'],
+    summary:
+      'Folded gauze swabs with tucked edges for wound cleaning, preparation, and clinical tray supply.',
+    description:
+      'Absorbent cotton gauze swabs folded inward to help reduce loose threads during handling. Sizes, ply, mesh count, sterilization, X-ray detectable thread options, and pack counts are confirmed against buyer specification before production.',
+    highlights: [
+      'Reference sizes: 5 × 5 cm, 7.5 × 7.5 cm, and 10 × 10 cm',
+      'Folded-in edges for cleaner clinical handling',
+      'Sterile and non-sterile packing options confirmed at enquiry',
+      'X-ray detectable option available upon confirmation',
+    ],
+    standards: ['IS 758*', 'BP*', 'EN 14079*'],
+    verificationNote:
+      'Exact ply/mesh count, absorbency test method, sterilization status, X-ray detectable option, packing counts, and MOQ are confirmed during sampling.',
     skus: [
       {
         code: 'RG-GS-0505-08',
-        variant: '5 × 5 cm · 8 ply · non-sterile',
-        packing: '100 swabs per pack, 50 packs per case',
+        variant: '5 × 5 cm · 8 ply (reference)',
+        packing: '100/pack, 50 packs/case (indicative — confirm)',
         unit: 'Case of 50 packs',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-GS-075075-12',
-        variant: '7.5 × 7.5 cm · 12 ply · non-sterile',
-        packing: '50 swabs per pack, 40 packs per case',
+        variant: '7.5 × 7.5 cm · 12 ply (reference)',
+        packing: '50/pack, 40 packs/case (indicative — confirm)',
         unit: 'Case of 40 packs',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-GS-1010-16',
-        variant: '10 × 10 cm · 16 ply · sterile',
-        packing: '2 swabs per peel pouch, 50 pouches per box',
+        variant: '10 × 10 cm · 16 ply (reference)',
+        packing: '2/pouch, 50 pouches/box (indicative — confirm)',
         unit: 'Box of 50 pouches',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
     ],
   },
@@ -128,33 +165,40 @@ export const PRODUCTS = [
     name: 'Gamjee Pads',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: '/images/product-gamjee-pads.jpg',
-    keySpec: 'High-absorbency cotton core + gauze sleeve',
-    summary:
-      'Cushioned absorbent pads with a soft cotton core enclosed in a gauze sleeve for exudate management and dressing support.',
-    description:
-      'Built with a high-absorbency cotton core wrapped in a gauze sleeve. Designed for dependable absorbency and cushioning in hospitals, clinics, and distributor assortments.',
-    highlights: [
-      'High-absorbency cotton core',
-      'Soft gauze sleeve with enclosed edges',
-      'Multiple square and rectangular sizes',
-      'Bulk or private-label cartons',
+    image: null,
+    keySpec: 'Absorbent cotton core + gauze sleeve · custom sizes',
+    cardSpecs: [
+      { label: 'Structure', value: 'Cotton core + gauze sleeve' },
+      { label: 'Photo', value: 'Genuine photo pending' },
+      { label: 'Alignment', value: 'Buyer specification*' },
     ],
-    standards: ['Buyer specification aligned', 'Cotton core + gauze sleeve'],
+    summary:
+      'Cushioned dressing pads made with an absorbent cotton core enclosed inside a cotton gauze sleeve.',
+    description:
+      'Gamjee pads combine a soft absorbent cotton layer with an enclosing gauze sleeve for dressing support and exudate absorption. Exact cotton core weight/GSM, gauze sleeve mesh, dimensions, sterilization, and packing counts are confirmed against buyer specification.',
+    highlights: [
+      'Absorbent cotton core with enclosed gauze sleeve',
+      'Square and rectangular sizes available on enquiry',
+      'Bulk or buyer-brand carton packing confirmed per order',
+      'Product photograph pending — genuine image will replace placeholder',
+    ],
+    standards: ['Buyer specification*'],
+    verificationNote:
+      'Core GSM, sleeve thread count, sterilization option, pack counts, MOQ, and lead time are unspecified until confirmed by the company and buyer specification.',
     skus: [
       {
         code: 'RG-GJ-1010',
-        variant: '10 × 10 cm · non-sterile',
-        packing: '20 pads per pack, 25 packs per case',
+        variant: '10 × 10 cm (reference)',
+        packing: '20 pads/pack, 25 packs/case (indicative — confirm)',
         unit: 'Case of 25 packs',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-GJ-2020',
-        variant: '20 × 20 cm · non-sterile',
-        packing: '10 pads per pack, 10 packs per case',
+        variant: '20 × 20 cm (reference)',
+        packing: '10 pads/pack, 10 packs/case (indicative — confirm)',
         unit: 'Case of 10 packs',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
     ],
   },
@@ -163,40 +207,47 @@ export const PRODUCTS = [
     name: 'Roller Bandages',
     category: 'bandages-ortho',
     categoryLabel: 'Bandages & Ortho',
-    image: '/images/product-roller-bandages.jpg',
-    keySpec: 'IS 863 spec-aligned · woven edge',
-    summary:
-      'Clean, woven-edge cotton roller bandages for secure retention and consistent tension during application.',
-    description:
-      'Woven-edge roller bandages produced to IS 863 spec alignment. Supplied in patient-ready rolls for hospitals, clinics, and distributor programs.',
-    highlights: [
-      'IS 863 spec-aligned construction',
-      'Woven edge to limit loose threads',
-      '5 cm, 7.5 cm, and 10 cm widths',
-      'Individual wrap or bulk carton packing',
+    image: '/images/product-roller-bandages.png',
+    keySpec: 'Cotton gauze roller bandages · woven-edge option',
+    cardSpecs: [
+      { label: 'Widths', value: '5 / 7.5 / 10 cm reference' },
+      { label: 'Finish', value: 'Woven edge option' },
+      { label: 'Alignment', value: 'IS 863*' },
     ],
-    standards: ['IS 863'],
+    summary:
+      'Rolled cotton gauze bandages for dressing retention and routine clinical bandaging.',
+    description:
+      'Woven-edge cotton roller bandages wound for straightforward application and retention. Exact weave density, width/length tolerances, bleaching specification, sterilization, and packing formats are confirmed during sampling.',
+    highlights: [
+      'Reference widths: 5 cm, 7.5 cm, and 10 cm',
+      'Woven edge finish option to limit loose threads',
+      'Bulk pack or wrapped roll options confirmed per order',
+      'Product photograph shown reflects current open-weave roller sample',
+    ],
+    standards: ['IS 863*'],
+    verificationNote:
+      'IS 863 alignment, exact thread count, stretched vs unstretched length, packing count, MOQ, and lead time are confirmed per quotation.',
     skus: [
       {
         code: 'RG-RB-0504',
-        variant: '5 cm × 4 m · woven edge',
-        packing: '12 rolls per pack, 10 packs per case',
+        variant: '5 cm × 4 m (reference)',
+        packing: '12 rolls/pack, 10 packs/case (indicative — confirm)',
         unit: 'Case of 120 rolls',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-RB-0754',
-        variant: '7.5 cm × 4 m · woven edge',
-        packing: '12 rolls per pack, 10 packs per case',
+        variant: '7.5 cm × 4 m (reference)',
+        packing: '12 rolls/pack, 10 packs/case (indicative — confirm)',
         unit: 'Case of 120 rolls',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-RB-1004',
-        variant: '10 cm × 4 m · woven edge',
-        packing: '12 rolls per pack, 8 packs per case',
+        variant: '10 cm × 4 m (reference)',
+        packing: '12 rolls/pack, 8 packs/case (indicative — confirm)',
         unit: 'Case of 96 rolls',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
     ],
   },
@@ -205,40 +256,81 @@ export const PRODUCTS = [
     name: 'Absorbent Cotton Wool',
     category: 'cotton-bulk',
     categoryLabel: 'Cotton & Bulk',
-    image: '/images/product-cotton-wool.jpg',
-    keySpec: 'IS 2369 / BP spec-aligned · bleached / carded',
-    summary:
-      'Bleached, carded absorbent cotton wool for hospitals, pharmacies, and private-label consumer and clinical packs.',
-    description:
-      'Purified and carded absorbent cotton wool with reliable absorbency and clean presentation. Available in clinical roll sizes and retail-ready packs under buyer brands.',
-    highlights: [
-      'IS 2369 / BP spec-aligned',
-      'Bleached and carded processing',
-      'Clinical and retail pack sizes',
-      'Private-label bag and label support',
+    image: null,
+    keySpec: 'Absorbent cotton wool rolls · multiple pack weights',
+    cardSpecs: [
+      { label: 'Format', value: '50 g / 100 g / 500 g ref.' },
+      { label: 'Packing', value: 'Clinical & retail options' },
+      { label: 'Alignment', value: 'IS 2369 / BP*' },
     ],
-    standards: ['IS 2369', 'BP'],
+    summary:
+      'Carded absorbent cotton wool supplied in clinical roll weights for hospitals, pharmacies, and distributors.',
+    description:
+      'Purified absorbent cotton wool for general clinical and distributor use. Available roll weights, absorbency specifications, bag/label artwork, and carton counts are confirmed per order.',
+    highlights: [
+      'Reference pack weights: 50 g, 100 g, and 500 g',
+      'Clinical bulk and private-label bag options on enquiry',
+      'Exact absorbency and fibre specification confirmed at sampling',
+    ],
+    standards: ['IS 2369*', 'BP*'],
+    verificationNote:
+      'IS 2369 / BP test alignment, roll GSM/loft, sterilization options, pack counts, MOQ, and lead time are confirmed per quotation.',
     skus: [
       {
         code: 'RG-CW-050',
-        variant: '50 g roll · bleached',
-        packing: '100 rolls per case',
+        variant: '50 g roll (reference)',
+        packing: '100 rolls/case (indicative — confirm)',
         unit: 'Case of 100 rolls',
-        moqNote: 'Retail-ready pack option',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-CW-100',
-        variant: '100 g roll · bleached',
-        packing: '50 rolls per case',
+        variant: '100 g roll (reference)',
+        packing: '50 rolls/case (indicative — confirm)',
         unit: 'Case of 50 rolls',
-        moqNote: 'Retail-ready pack option',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-CW-500',
-        variant: '500 g roll · bleached',
-        packing: '20 rolls per case',
+        variant: '500 g roll (reference)',
+        packing: '20 rolls/case (indicative — confirm)',
         unit: 'Case of 20 rolls',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
+      },
+    ],
+  },
+  {
+    slug: 'cotton-balls',
+    name: 'Cotton Balls',
+    category: 'cotton-bulk',
+    categoryLabel: 'Cotton & Bulk',
+    image: null,
+    keySpec: 'Absorbent cotton balls · sizes & counts to be confirmed',
+    cardSpecs: [
+      { label: 'Format', value: 'Formed absorbent balls' },
+      { label: 'Sizes', value: 'To be confirmed per order' },
+      { label: 'Photo', value: 'Genuine photo pending' },
+    ],
+    summary:
+      'Absorbent cotton balls for clinical preparation, dressing trays, and institutional packs — exact sizes and counts confirmed on enquiry.',
+    description:
+      'This product page is ready for verified Cotton Balls specifications. Share your required ball weight (grams per ball), pack count, pouch/bag format, sterilization preference, and destination market so we can confirm availability, samples, and pricing.',
+    highlights: [
+      'Sizes, weights, and piece counts confirmed against buyer enquiry',
+      'Sterile or non-sterile packing options subject to confirmation',
+      'Private-label pouch/bag packing discussed per order',
+      'Genuine product photograph pending owner upload',
+    ],
+    standards: ['To be confirmed*'],
+    verificationNote:
+      'No verified SKUs, ball weights, pack counts, standards, or MOQs have been published yet for Cotton Balls. All values will be confirmed directly on enquiry and added here once verified.',
+    skus: [
+      {
+        code: 'RG-CB-CUSTOM',
+        variant: 'Cotton balls — size & pack count to be confirmed',
+        packing: 'Confirmed per buyer specification',
+        unit: 'Per quotation',
+        moqNote: 'Enquiry only — spec pending',
       },
     ],
   },
@@ -247,40 +339,46 @@ export const PRODUCTS = [
     name: 'Jumbo / Auto Rolls',
     category: 'cotton-bulk',
     categoryLabel: 'Cotton & Bulk',
-    image: '/images/product-jumbo-rolls.jpg',
-    keySpec: 'Bulk 100 cm / 120 cm / 140 cm formats',
-    summary:
-      'Wide-format absorbent cotton rolls for converters, cut-and-pack operations, and high-volume clinical use.',
-    description:
-      'Supplied in 100 cm, 120 cm, and 140 cm bulk formats for automated converting lines and institutional cotton programs. Produced to consistent width, weight, and absorbency expectations.',
-    highlights: [
-      '100 cm / 120 cm / 140 cm formats',
-      'Converter and high-volume clinical supply',
-      'Consistent roll winding and wrap',
-      'Export pallet configurations quoted per order',
+    image: null,
+    keySpec: 'Wide-format cotton rolls · 100 / 120 / 140 cm ref.',
+    cardSpecs: [
+      { label: 'Widths', value: '100 / 120 / 140 cm ref.' },
+      { label: 'Supply', value: 'Converter & bulk format' },
+      { label: 'Alignment', value: 'IS 2369 / BP*' },
     ],
-    standards: ['IS 2369 / BP spec-aligned'],
+    summary:
+      'Wide-format absorbent cotton rolls for converters, cut-and-pack lines, and high-volume supply.',
+    description:
+      'Bulk wide-format rolls intended for converting lines and institutional buyers. Exact roll widths, net weights, core diameter, wrapping, and palletization are confirmed per order.',
+    highlights: [
+      'Reference widths: 100 cm, 120 cm, and 140 cm',
+      'Roll weight and wrap specification confirmed per quotation',
+      'Suitable for downstream converting enquiry',
+    ],
+    standards: ['IS 2369 / BP*'],
+    verificationNote:
+      'Roll weights, core specs, exact standards alignment, MOQ, and lead time are confirmed per quotation.',
     skus: [
       {
         code: 'RG-JR-100',
-        variant: '100 cm wide · bulk roll',
-        packing: '1 roll per wrap',
+        variant: '100 cm wide · bulk roll (reference)',
+        packing: '1 roll per wrap (confirm weight)',
         unit: 'Single roll',
-        moqNote: 'Roll weight confirmed per order',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-JR-120',
-        variant: '120 cm wide · bulk roll',
-        packing: '1 roll per wrap',
+        variant: '120 cm wide · bulk roll (reference)',
+        packing: '1 roll per wrap (confirm weight)',
         unit: 'Single roll',
-        moqNote: 'Roll weight confirmed per order',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-JR-140',
-        variant: '140 cm wide · bulk roll',
-        packing: '1 roll per wrap',
+        variant: '140 cm wide · bulk roll (reference)',
+        packing: '1 roll per wrap (confirm weight)',
         unit: 'Single roll',
-        moqNote: 'Roll weight confirmed per order',
+        moqNote: 'Confirm per order',
       },
     ],
   },
@@ -289,33 +387,39 @@ export const PRODUCTS = [
     name: 'Dialysis Kits',
     category: 'procedure-kits',
     categoryLabel: 'Procedure Kits',
-    image: '/images/product-dialysis-kits.jpg',
-    keySpec: 'Custom sterile / non-sterile component assemblies',
-    summary:
-      'Custom-assembled dialysis procedure kits configured to your component list, sequence, and packing requirements.',
-    description:
-      'Assembled to buyer specification with sterile or non-sterile components, organized for efficient chairside or theatre workflow. Component combinations, pouch layouts, and labeling are confirmed during sampling.',
-    highlights: [
-      'Sterile or non-sterile assemblies',
-      'Custom component and sequence planning',
-      'Single-use procedure packing',
-      'Private-label kit labels and cartons',
+    image: null,
+    keySpec: 'Custom procedure kit assemblies per buyer BOM',
+    cardSpecs: [
+      { label: 'Format', value: 'Custom component BOM' },
+      { label: 'Sterility', value: 'Confirm per kit schedule' },
+      { label: 'Alignment', value: 'Buyer specification*' },
     ],
-    standards: ['Buyer specification aligned'],
+    summary:
+      'Custom-assembled dialysis procedure kits configured to your component list, sequence, and packing brief.',
+    description:
+      'Kit contents, pouch layout, labeling, and sterilization requirements are defined directly with the buyer during sampling and quotation.',
+    highlights: [
+      'Component list and sequence confirmed from buyer BOM',
+      'Single-use pouch/tray assembly options on enquiry',
+      'Private-label labeling and carton marks confirmed prior to run',
+    ],
+    standards: ['Buyer specification*'],
+    verificationNote:
+      'Exact component lists, sterilization method, shelf life, pack counts, MOQ, and lead time are confirmed per approved buyer BOM.',
     skus: [
       {
         code: 'RG-DK-STR-CUSTOM',
-        variant: 'Dialysis kit · sterile assembly',
-        packing: 'Configuration confirmed per specification',
-        unit: 'Case of 20 kits',
-        moqNote: 'Custom component list required',
+        variant: 'Dialysis kit — sterile option (custom BOM)',
+        packing: 'Confirmed per approved specification',
+        unit: 'Per quotation',
+        moqNote: 'Custom BOM required',
       },
       {
         code: 'RG-DK-NONSTR-CUSTOM',
-        variant: 'Dialysis kit · non-sterile assembly',
-        packing: 'Configuration confirmed per specification',
-        unit: 'Case of 40 kits',
-        moqNote: 'Custom component list required',
+        variant: 'Dialysis kit — non-sterile option (custom BOM)',
+        packing: 'Confirmed per approved specification',
+        unit: 'Per quotation',
+        moqNote: 'Custom BOM required',
       },
     ],
   },
@@ -324,44 +428,55 @@ export const PRODUCTS = [
     name: 'Ortho Rolls',
     category: 'bandages-ortho',
     categoryLabel: 'Bandages & Ortho',
-    image: '/images/product-ortho-rolls.jpg',
-    keySpec: 'Soft orthopaedic cast padding',
-    summary:
-      'Soft, even cast padding rolls for orthopaedic casting, splinting, and post-operative support.',
-    description:
-      'Soft orthopaedic padding produced for smooth wrapping and consistent thickness under cast materials. Available in standard widths for clinics, hospitals, and distributor programs.',
-    highlights: [
-      'Soft, uniform cast padding',
-      'Clean roll winding for controlled application',
-      '10 cm, 15 cm, and 20 cm widths',
-      'Bulk and private-label packing available',
+    image: null,
+    keySpec: 'Soft orthopaedic cast padding rolls · widths on enquiry',
+    cardSpecs: [
+      { label: 'Widths', value: '10 / 15 / 20 cm reference' },
+      { label: 'Material', value: 'Fibre blend to confirm' },
+      { label: 'Alignment', value: 'Buyer specification*' },
     ],
-    standards: ['Buyer specification aligned'],
+    summary:
+      'Soft cast padding rolls intended for orthopaedic casting and splinting support.',
+    description:
+      'Orthopaedic padding rolls wound for even application under cast materials. Exact fibre blend, GSM, width/length tolerances, and packing counts are confirmed against buyer specification.',
+    highlights: [
+      'Reference widths: 10 cm, 15 cm, and 20 cm',
+      'Bulk or buyer-brand packing options confirmed per order',
+      'Fibre blend and GSM confirmed during sampling',
+    ],
+    standards: ['Buyer specification*'],
+    verificationNote:
+      'Material blend, GSM, pack counts, MOQ, and lead time are confirmed per quotation.',
     skus: [
       {
         code: 'RG-OR-1003',
-        variant: '10 cm × 3 m · soft padding',
-        packing: '12 rolls per pack, 10 packs per case',
+        variant: '10 cm × 3 m (reference)',
+        packing: '12 rolls/pack, 10 packs/case (indicative — confirm)',
         unit: 'Case of 120 rolls',
-        moqNote: 'Bulk pack format',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-OR-1503',
-        variant: '15 cm × 3 m · soft padding',
-        packing: '12 rolls per pack, 8 packs per case',
+        variant: '15 cm × 3 m (reference)',
+        packing: '12 rolls/pack, 8 packs/case (indicative — confirm)',
         unit: 'Case of 96 rolls',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
       {
         code: 'RG-OR-2003',
-        variant: '20 cm × 3 m · soft padding',
-        packing: '6 rolls per pack, 10 packs per case',
+        variant: '20 cm × 3 m (reference)',
+        packing: '6 rolls/pack, 10 packs/case (indicative — confirm)',
         unit: 'Case of 60 rolls',
-        moqNote: 'Export cartons available',
+        moqNote: 'Confirm per order',
       },
     ],
   },
 ];
+
+export const TOTAL_CATEGORIES = new Set(
+  PRODUCTS.map((product) => product.category),
+).size;
+export const TOTAL_SKUS = PRODUCTS.reduce((sum, product) => sum + product.skus.length, 0);
 
 export const PRODUCT_BY_SLUG = new Map(PRODUCTS.map((product) => [product.slug, product]));
 
@@ -375,52 +490,52 @@ export const SKU_INDEX = new Map(
 );
 
 export const HERO = {
-  eyebrow: 'Medical textile manufacturing · Est. 2014',
-  title: 'Absorbent Cotton & Medical Textiles. Engineered to IS & BP Standards.',
+  eyebrow: 'Medical textile converting · Rajapalayam · Est. 2014',
+  title: 'Absorbent cotton & medical textiles, supplied to your specification.',
   subtitle:
-    'Rohit Enterprises supplies hospitals, distributors, and private-label partners from Rajapalayam, Tamil Nadu with dependable gauze, cotton, bandage, and procedure-kit programs.',
+    'Rohit Enterprises supplies hospitals, distributors, and private-label partners from Rajapalayam, Tamil Nadu with gauze dressings, roller bandages, absorbent cotton products, and custom kit enquiries.',
   primaryCta: { label: 'View Products', to: '/products' },
   secondaryCta: { label: 'Request Bulk Quote', to: '/contact' },
-  proofPoints: ['HSN 3005', 'EXW / FOB · Tuticorin & Chennai', 'Private label ready'],
+  proofPoints: ['HSN 3005', 'EXW / FOB enquiry options', 'Private label on request'],
 };
 
 export const AUDIENCE_TABS = [
   {
     id: 'hospitals',
     label: 'Hospitals & Clinics',
-    title: 'Dependable dressings for daily clinical routines.',
-    body: 'Standardize gauze pads, swabs, roller bandages, and ortho rolls across wards, theatre, and outpatient departments with consistent ply, packing, and lot traceability.',
+    title: 'Practical dressings for routine clinical procurement.',
+    body: 'Source gauze pads, swabs, roller bandages, gamjee pads, cotton wool, cotton balls, and ortho rolls against your facility specification and packing requirements.',
     specs: [
-      'Sterile and non-sterile formats',
-      'X-ray detectable gauze option',
-      'Lot-wise packing and dispatch records',
-      'Mixed-category container planning',
+      'Sterile and non-sterile options confirmed per order',
+      'X-ray detectable gauze options on enquiry',
+      'Batch-identified packing and dispatch documentation',
+      'Multi-category quotation requests supported',
     ],
     cta: { label: 'Request Facility Quote', to: '/contact' },
   },
   {
     id: 'distributors',
-    label: 'Global Distributors',
-    title: 'An export-ready medical textile range under one roof.',
-    body: 'Build a practical catalog across eight product categories with export cartons, clear SKU coding, and documentation prepared for your destination port.',
+    label: 'Distributors & Importers',
+    title: 'A straightforward medical textile range from Rajapalayam.',
+    body: 'Build a consolidated enquiry across multiple product categories with clear SKU coding, carton planning, and export documentation aligned to your destination port.',
     specs: [
-      'Eight product categories, 22 export SKUs',
-      'EXW / FOB · Tuticorin & Chennai',
+      `${TOTAL_CATEGORIES} product categories, ${TOTAL_SKUS} reference SKUs`,
+      'EXW Rajapalayam / FOB Tuticorin & Chennai on enquiry',
       'HSN 3005 documentation support',
-      'Private-label and buyer-brand packing',
+      'Buyer-brand and bulk carton packing options',
     ],
     cta: { label: 'Discuss Distribution', to: '/contact' },
   },
   {
     id: 'oem',
     label: 'OEM & Private Label',
-    title: 'Your brand, packed to your approved specification.',
-    body: 'From pouch artwork and label copy to carton marks and kit assembly, we build repeatable private-label programs around your target market requirements.',
+    title: 'Packed to your approved specification and artwork.',
+    body: 'Share your pouch copy, label requirements, carton marks, or custom dialysis kit component list so we can confirm sampling and feasibility before bulk production.',
     specs: [
-      'Custom pouch, label, and carton artwork',
-      'Custom dialysis kit assemblies',
-      'Sampling before bulk production',
-      'Batch-coded export packing',
+      'Pouch, label, and carton artwork confirmed before run',
+      'Custom dialysis kit enquiries based on buyer BOM',
+      'Sampling approval step before bulk production',
+      'Batch-coded carton marking confirmed per order',
     ],
     cta: { label: 'Start Private-Label Brief', to: '/contact' },
   },
@@ -432,16 +547,16 @@ export const EXPORT_STRIP = [
     detail: 'Wadding, gauze, bandages, and similar medical dressings.',
   },
   {
-    label: 'IS / BP / EN 14079 Aligned',
-    detail: 'Produced to buyer specification and referenced standard test methods.',
+    label: 'Standards on Enquiry',
+    detail: 'IS / BP / EN 14079 alignment confirmed per order specification.',
   },
   {
     label: 'EXW / FOB · Tuticorin & Chennai',
-    detail: 'Export packing and documentation for port dispatch.',
+    detail: 'Dispatch terms and port handling confirmed on quotation.',
   },
   {
     label: 'Est. 2014 · Rajapalayam, TN',
-    detail: 'Micro-enterprise roots, built for international medical textile supply.',
+    detail: 'Medical textile converting from Virudhunagar district, Tamil Nadu.',
   },
 ];
 
@@ -449,17 +564,17 @@ export const PROCESS_STEPS = [
   {
     number: '01',
     title: 'Spec & Sampling',
-    body: 'Share sizes, ply, packing, unit, and destination port. We confirm construction, artwork needs, and sample availability before pricing.',
+    body: 'Share sizes, ply, packing format, quantities, and destination port. We confirm feasibility, specifications, and sample availability before quoting.',
   },
   {
     number: '02',
-    title: 'Bulk Production & QA',
-    body: 'Production follows the approved specification with checks on absorbency, ply, dimensions, finish, and packing at defined stages.',
+    title: 'Production & Checks',
+    body: 'Orders follow the approved sample and written specification, with stage checks covering dimensions, weight, finish, and packing.',
   },
   {
     number: '03',
-    title: 'Export Packing & Dispatch',
-    body: 'Finished cartons are marked, palletized, and documented for EXW or FOB dispatch through Tuticorin or Chennai.',
+    title: 'Packing & Dispatch',
+    body: 'Finished cartons are labelled and prepared for EXW Rajapalayam or FOB Tuticorin / Chennai dispatch as agreed on the proforma invoice.',
   },
 ];
 
@@ -467,75 +582,74 @@ export const TIMELINE = [
   {
     year: '2014',
     title: 'Founded in Rajapalayam',
-    body: 'Rohit Enterprises begins as a micro-enterprise in Rajapalayam, Virudhunagar district, focused on absorbent cotton and gauze converting for regional supply.',
+    body: 'Rohit Enterprises was established in Rajapalayam, Virudhunagar district, focused on absorbent cotton and gauze converting.',
   },
   {
-    year: 'Micro-enterprise → converter',
-    title: 'A wider medical textile range',
-    body: 'Capability expands across roller bandages, gamjee pads, ortho rolls, jumbo formats, and custom dialysis kit assemblies to serve hospitals and distributors.',
+    year: 'Range expansion',
+    title: 'Broader medical textile catalogue',
+    body: 'The enquiry range covers gauze pads, gauze swabs, gamjee pads, roller bandages, cotton wool, cotton balls, jumbo rolls, ortho rolls, and custom dialysis kit assemblies.',
   },
   {
     year: 'Today',
-    title: 'Export-ready from Tamil Nadu',
-    body: 'A single-window manufacturing partner for buyers seeking IS / BP / EN 14079 spec-aligned products, private-label packing, and EXW or FOB dispatch from Tuticorin and Chennai.',
+    title: 'B2B supply from Tamil Nadu',
+    body: 'Working with hospitals, distributors, and private-label buyers seeking clear specifications, honest quoting, and EXW or FOB dispatch coordination.',
   },
 ];
 
 export const INFRASTRUCTURE_ROWS = [
   {
     area: 'Converting & finishing',
-    control: 'Dedicated lines for gauze cutting, folding, rolling, and cotton carding.',
-    evidence: 'Line clearance and first-article checks at changeover.',
+    control: 'Gauze cutting, folding, rolling, and cotton preparation against agreed order sheets.',
+    evidence: 'Line changeover check (specific capacities confirmed on enquiry).',
   },
   {
-    area: 'Clean packing zones',
-    control: 'Separate packing tables for sterile-format pouching and non-sterile bulk packs.',
-    evidence: 'Packing specification and pouch-seal checks per batch.',
+    area: 'Packing zones',
+    control: 'Organized packing according to approved pouch, wrap, and carton formats.',
+    evidence: 'Packing list and label check per batch.',
   },
   {
     area: 'Incoming materials',
-    control: 'Cotton, gauze, wraps, and cartons checked against agreed buyer specification.',
-    evidence: 'Incoming inspection record and lot identification.',
+    control: 'Materials checked against agreed buyer specification before production.',
+    evidence: 'Lot identification record (details available on request).',
   },
   {
     area: 'In-process quality',
-    control: 'Ply, dimensions, weight, absorbency, finish, and visual cleanliness verified during production.',
-    evidence: 'Batch inspection sheet with stage-wise sign-off.',
+    control: 'Dimensions, weight, finish, and visual cleanliness verified during runs.',
+    evidence: 'Inspection sheets aligned to agreed order terms.',
   },
   {
     area: 'Final release & traceability',
-    control: 'Finished cartons checked for count, labels, batch code, and packing integrity.',
-    evidence: 'Batch packing record and dispatch traceability file.',
+    control: 'Carton counts, labels, batch code, and packing integrity verified prior to dispatch.',
+    evidence: 'Batch packing record and dispatch paperwork.',
   },
 ];
 
-/* TODO: Replace with verified license details */
-export const REGULATORY_PLACEHOLDER = {
-  label: 'Regulatory & license details — placeholder for verification',
-  paragraphs: [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.',
-    'Vestibulum id ligula porta felis euismod semper. Maecenas faucibus mollis interdum. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur.',
-  ],
+export const REGULATORY_STATUS = {
+  label: 'Verification pending — supplied on request',
+  summary:
+    'Formal license numbers, registrations, quality certifications, and third-party test reports are not listed publicly here until verified copies are confirmed for publication.',
+  details:
+    'Buyers requiring regulatory documentation, GST/export registration details, or product-specific test references should email work@rohitenterprises.co with their target product and destination market.',
 };
 
 export const RESOURCE_CARDS = [
   {
     title: 'Standards Reference Sheet',
-    subtitle: 'Quick view of IS 758, IS 863, IS 2369, and EN 14079 across our product families.',
+    subtitle: 'Overview of IS 758, IS 863, IS 2369, and EN 14079 where commonly referenced.',
     meta: '4 standards',
     variant: 'blue',
     href: '#standards-table',
   },
   {
     title: 'Export Documentation Checklist',
-    subtitle: 'Documents to align before dispatch from Tuticorin or Chennai.',
+    subtitle: 'Common documents to align before dispatch from Tuticorin or Chennai.',
     meta: '8 checklist items',
     variant: 'light',
     href: '#export-checklist',
   },
   {
     title: 'Bulk Quote Preparation',
-    subtitle: 'Build a SKU list with quantities, packing units, and destination port before you write.',
+    subtitle: 'Build a SKU list with quantities and packing units before emailing our team.',
     meta: 'Opens quote list',
     variant: 'blue',
     onClick: 'openQuote',
@@ -554,25 +668,25 @@ export const STANDARDS_TABLE = [
     code: 'IS 758',
     scope: 'Absorbent cotton gauze for medical use',
     products: 'Gauze pads, gauze swabs',
-    note: 'Ply, finish, and absorbency aligned per buyer specification.',
+    note: 'Applicability and test parameters confirmed per buyer specification.',
   },
   {
     code: 'IS 863',
     scope: 'Cotton roller bandages, woven edge',
     products: 'Roller bandages',
-    note: 'Width, length, and roll winding confirmed on sampling.',
+    note: 'Width, length, and construction confirmed at sampling.',
   },
   {
     code: 'IS 2369',
     scope: 'Absorbent cotton wool',
     products: 'Absorbent cotton wool, jumbo / auto rolls',
-    note: 'Bleached / carded presentation per buyer specification.',
+    note: 'Specification confirmed per order enquiry.',
   },
   {
     code: 'EN 14079',
     scope: 'Absorbent cotton gauze performance requirements',
     products: 'Gauze pads, gauze swabs',
-    note: 'Referenced for export specifications; test methods agreed at enquiry.',
+    note: 'Referenced for export enquiries; test methods confirmed prior to order.',
   },
 ];
 
@@ -591,32 +705,32 @@ export const FAQS = [
   {
     question: 'What is the minimum order quantity?',
     answer:
-      'MOQ depends on product, ply, packing format, and private-label configuration. Share your target SKUs, quantities, and destination port for an exact quotation.',
+      'MOQ depends on product, size, ply, packing format, and private-label requirements. Share your target SKUs, quantities, and destination port for a confirmed quotation.',
   },
   {
     question: 'Can you supply X-ray detectable gauze?',
     answer:
-      'Yes. X-ray detectable options are available for gauze pads and gauze swabs. Specify the option in your enquiry and we will confirm sizes, ply, and packing.',
+      'X-ray detectable gauze pads and swabs can be requested at enquiry. Please specify the option so we can confirm current availability, sizes, and specification details.',
   },
   {
     question: 'Do you support private-label and OEM packaging?',
     answer:
-      'Yes. We pack under buyer brand names with approved artwork, labels, and export cartons. Share your artwork brief and target market requirements with our team.',
+      'Private-label and buyer-brand packing can be discussed per order. Share your artwork brief, label fields, and target market requirements with our team.',
   },
   {
-    question: 'Which ports do you ship from?',
+    question: 'Which ports and Incoterms do you work with?',
     answer:
-      'Quotations are available EXW Rajapalayam and FOB Tuticorin or Chennai. Share your preferred Incoterm and destination port so we can plan freight and documentation.',
+      'Typical enquiry terms are EXW Rajapalayam and FOB Tuticorin or Chennai. Share your preferred Incoterm and destination port so dispatch options can be confirmed.',
   },
   {
     question: 'How do I request samples?',
     answer:
-      'Add the target SKUs to your quote list or email work@rohitenterprises.co with sizes, ply, packing, and quantity. We will confirm sample availability and lead time.',
+      'Add the target SKUs to your quote list or email work@rohitenterprises.co with sizes, ply, packing, and quantity. We will confirm sample availability and dispatch details.',
   },
   {
     question: 'Are certificates and test reports available?',
     answer:
-      'Our production is aligned to the standards shown on this site. Required test reports, batch records, and compliance documents are confirmed against your buyer specification and order.',
+      'Specific certificates, regulatory registrations, and test reports are confirmed against your order and destination market during enquiry. Email work@rohitenterprises.co to request verified documents.',
   },
 ];
 
