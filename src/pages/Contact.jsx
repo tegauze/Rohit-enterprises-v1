@@ -184,7 +184,7 @@ export default function Contact() {
                 {CONTACT.emails.hr}
               </a>
               <span className="contact-badge__sub">
-                Phone / WhatsApp: {CONTACT.phone}
+                Phone / WhatsApp: {CONTACT.phoneDisplay}
               </span>
             </div>
           </div>
@@ -352,7 +352,7 @@ export default function Contact() {
                 </li>
               </ul>
               <p className="contact-side__phone">
-                Phone / WhatsApp: <strong>{CONTACT.phone}</strong>
+                Phone / WhatsApp: <strong>{CONTACT.phoneDisplay}</strong>
               </p>
             </div>
 
@@ -363,8 +363,7 @@ export default function Contact() {
                   <p>
                     {items.length} {items.length === 1 ? 'SKU' : 'SKUs'} ·{' '}
                     {totalQuantity} {totalQuantity === 1 ? 'unit' : 'units'} saved in
-                    this browser. Open the list to copy it or send it by email or
-                    WhatsApp.
+                    this browser. Open the list to copy it or send it by email.
                   </p>
                   <button
                     type="button"

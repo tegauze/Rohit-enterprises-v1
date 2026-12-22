@@ -6,8 +6,14 @@
   align-items: flex-end;
 }
 
+.updates__track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
 .updates__controls {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.5rem;
   flex: none;
@@ -50,27 +56,11 @@
   outline-offset: 2px;
 }
 
-.updates__track {
-  display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding-bottom: 0.35rem;
-}
-
-.updates__track::-webkit-scrollbar {
-  display: none;
-}
-
 .update-card {
   position: relative;
-  flex: 0 0 clamp(300px, 34vw, 420px);
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   border: 1px solid var(--color-hairline);
   border-radius: 0;
   background: var(--color-surface-white);
@@ -99,23 +89,12 @@
 .update-card__fallback {
   position: absolute;
   inset: 0;
-  padding: 1rem 1.15rem;
+  padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(17, 24, 28, 0.045) 0 1px,
-      transparent 1px 18px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(17, 24, 28, 0.045) 0 1px,
-      transparent 1px 18px
-    ),
-    linear-gradient(135deg, #f2f5f5 0%, #e8eeee 100%);
+  background: var(--color-clinical-grey);
 }
 
 .update-card__fallback-index {
@@ -223,12 +202,28 @@
   transform: translateX(3px);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 900px) {
   .updates__controls {
+    display: flex;
     align-self: flex-start;
   }
 
+  .updates__track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 0.35rem;
+  }
+
+  .updates__track::-webkit-scrollbar {
+    display: none;
+  }
+
   .update-card {
-    flex-basis: min(84vw, 340px);
+    flex: 0 0 min(82vw, 360px);
+    scroll-snap-align: start;
   }
 }

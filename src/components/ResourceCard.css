@@ -75,7 +75,7 @@
 }
 
 .resource-card--light .resource-card__arrow {
-  color: #2c78a7;
+  color: var(--color-ocean-blue);
 }
 
 .resource-card__meta {

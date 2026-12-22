@@ -20,7 +20,7 @@
 
 .not-found__code {
   margin: 0;
-  color: #249595;
+  color: var(--color-teal);
   font-family: var(--font-display);
   font-size: clamp(4rem, 12vw, 9rem);
   font-weight: 500;

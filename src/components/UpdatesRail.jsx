@@ -4,18 +4,12 @@ import { UPDATES } from '../data/updates';
 import './UpdatesRail.css';
 
 function UpdateMedia({ update, index }) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState(null);
+  const hasImage = Boolean(update.image) && failedSrc !== update.image;
 
   return (
     <div className="update-card__media">
-      {failed ? (
-        <div className="update-card__fallback" aria-hidden="true">
-          <span className="update-card__fallback-index">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="update-card__fallback-tag">{update.category}</span>
-        </div>
-      ) : (
+      {hasImage ? (
         <img
           src={update.image}
           alt=""
@@ -23,8 +17,15 @@ function UpdateMedia({ update, index }) {
           height="450"
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setFailedSrc(update.image)}
         />
+      ) : (
+        <div className="update-card__fallback" aria-hidden="true">
+          <span className="update-card__fallback-index">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span className="update-card__fallback-tag">{update.category}</span>
+        </div>
       )}
     </div>
   );

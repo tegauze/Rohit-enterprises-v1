@@ -4,10 +4,10 @@
   top: 0;
   z-index: var(--z-sticky);
   width: 100%;
-  background: #249595;
+  background: var(--color-teal);
   border-radius: 0;
   box-shadow: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .pill-navbar {
@@ -150,7 +150,7 @@
   border: 1px solid #ffffff;
   border-radius: 2px;
   background: #ffffff;
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   font-size: 0.875rem;
 }
 

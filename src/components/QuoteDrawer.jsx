@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
-import { CONTACT, WHATSAPP_NUMBER } from '../data/siteConfig';
+import { CONTACT, HAS_VALID_WHATSAPP, WHATSAPP_NUMBER } from '../data/siteConfig';
 import './QuoteDrawer.css';
 
 function buildQuoteText(items) {
@@ -167,9 +167,11 @@ export default function QuoteDrawer() {
   const mailtoHref = `mailto:${CONTACT.emails.work}?subject=${encodeURIComponent(
     'Bulk quote request — Rohit Enterprises',
   )}&body=${encodeURIComponent(quoteText)}`;
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    quoteText,
-  )}`;
+  const whatsappHref = HAS_VALID_WHATSAPP
+    ? `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+        quoteText,
+      )}`
+    : null;
 
   async function handleCopy() {
     const copied = await copyToClipboard(quoteText);
@@ -321,15 +323,27 @@ export default function QuoteDrawer() {
                     <Icon name="mail" />
                     Send via Email
                   </a>
-                  <a
-                    className="drawer-action"
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="chat" />
-                    Send via WhatsApp
-                  </a>
+                  {whatsappHref ? (
+                    <a
+                      className="drawer-action"
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="chat" />
+                      Send via WhatsApp
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      className="drawer-action"
+                      disabled
+                      title="WhatsApp number pending confirmation"
+                    >
+                      <Icon name="chat" />
+                      WhatsApp N/A
+                    </button>
+                  )}
                 </div>
               </footer>
             ) : null}
