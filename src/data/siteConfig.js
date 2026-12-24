@@ -67,7 +67,7 @@ export const PRODUCTS = [
     name: 'Gauze Pads',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: '/images/product-gauze-pads.png',
+    image: '/images/gauze-pads.jpg',
     keySpec: 'Multi-ply folded gauze pads · sterile/non-sterile on enquiry',
     cardSpecs: [
       { label: 'Format', value: '8 / 12 / 16 ply reference' },
@@ -116,7 +116,7 @@ export const PRODUCTS = [
     name: 'Gauze Swabs',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: '/images/product-gauze-swabs.png',
+    image: '/images/gauze-swabs.jpg',
     keySpec: 'Folded gauze swabs · tucked edges · sizes on enquiry',
     cardSpecs: [
       { label: 'Format', value: 'Folded swabs (8/12/16 ply*)' },
@@ -165,11 +165,11 @@ export const PRODUCTS = [
     name: 'Gamjee Pads',
     category: 'gauze-dressings',
     categoryLabel: 'Gauze & Dressings',
-    image: null,
+    image: '/images/product-gamjee-pad.png',
     keySpec: 'Absorbent cotton core + gauze sleeve · custom sizes',
     cardSpecs: [
       { label: 'Structure', value: 'Cotton core + gauze sleeve' },
-      { label: 'Photo', value: 'Genuine photo pending' },
+      { label: 'Photo', value: 'Supplied product image' },
       { label: 'Alignment', value: 'Buyer specification*' },
     ],
     summary:
@@ -180,7 +180,6 @@ export const PRODUCTS = [
       'Absorbent cotton core with enclosed gauze sleeve',
       'Square and rectangular sizes available on enquiry',
       'Bulk or buyer-brand carton packing confirmed per order',
-      'Product photograph pending — genuine image will replace placeholder',
     ],
     standards: ['Buyer specification*'],
     verificationNote:
@@ -256,7 +255,7 @@ export const PRODUCTS = [
     name: 'Absorbent Cotton Wool',
     category: 'cotton-bulk',
     categoryLabel: 'Cotton & Bulk',
-    image: null,
+    image: '/images/cotton-wool.jpg',
     keySpec: 'Absorbent cotton wool rolls · multiple pack weights',
     cardSpecs: [
       { label: 'Format', value: '50 g / 100 g / 500 g ref.' },
@@ -304,7 +303,7 @@ export const PRODUCTS = [
     name: 'Cotton Balls',
     category: 'cotton-bulk',
     categoryLabel: 'Cotton & Bulk',
-    image: null,
+    image: '/images/cotton-ball.jpg',
     keySpec: 'Absorbent cotton balls · sizes & counts to be confirmed',
     cardSpecs: [
       { label: 'Format', value: 'Formed absorbent balls' },
@@ -335,59 +334,11 @@ export const PRODUCTS = [
     ],
   },
   {
-    slug: 'jumbo-rolls',
-    name: 'Jumbo / Auto Rolls',
-    category: 'cotton-bulk',
-    categoryLabel: 'Cotton & Bulk',
-    image: null,
-    keySpec: 'Wide-format cotton rolls · 100 / 120 / 140 cm ref.',
-    cardSpecs: [
-      { label: 'Widths', value: '100 / 120 / 140 cm ref.' },
-      { label: 'Supply', value: 'Converter & bulk format' },
-      { label: 'Alignment', value: 'IS 2369 / BP*' },
-    ],
-    summary:
-      'Wide-format absorbent cotton rolls for converters, cut-and-pack lines, and high-volume supply.',
-    description:
-      'Bulk wide-format rolls intended for converting lines and institutional buyers. Exact roll widths, net weights, core diameter, wrapping, and palletization are confirmed per order.',
-    highlights: [
-      'Reference widths: 100 cm, 120 cm, and 140 cm',
-      'Roll weight and wrap specification confirmed per quotation',
-      'Suitable for downstream converting enquiry',
-    ],
-    standards: ['IS 2369 / BP*'],
-    verificationNote:
-      'Roll weights, core specs, exact standards alignment, MOQ, and lead time are confirmed per quotation.',
-    skus: [
-      {
-        code: 'RG-JR-100',
-        variant: '100 cm wide · bulk roll (reference)',
-        packing: '1 roll per wrap (confirm weight)',
-        unit: 'Single roll',
-        moqNote: 'Confirm per order',
-      },
-      {
-        code: 'RG-JR-120',
-        variant: '120 cm wide · bulk roll (reference)',
-        packing: '1 roll per wrap (confirm weight)',
-        unit: 'Single roll',
-        moqNote: 'Confirm per order',
-      },
-      {
-        code: 'RG-JR-140',
-        variant: '140 cm wide · bulk roll (reference)',
-        packing: '1 roll per wrap (confirm weight)',
-        unit: 'Single roll',
-        moqNote: 'Confirm per order',
-      },
-    ],
-  },
-  {
     slug: 'dialysis-kits',
     name: 'Dialysis Kits',
     category: 'procedure-kits',
     categoryLabel: 'Procedure Kits',
-    image: null,
+    image: '/images/dialysis-kits.webp',
     keySpec: 'Custom procedure kit assemblies per buyer BOM',
     cardSpecs: [
       { label: 'Format', value: 'Custom component BOM' },
@@ -428,7 +379,7 @@ export const PRODUCTS = [
     name: 'Ortho Rolls',
     category: 'bandages-ortho',
     categoryLabel: 'Bandages & Ortho',
-    image: null,
+    image: '/images/ortho rolls.jpg',
     keySpec: 'Soft orthopaedic cast padding rolls · widths on enquiry',
     cardSpecs: [
       { label: 'Widths', value: '10 / 15 / 20 cm reference' },
@@ -587,7 +538,7 @@ export const TIMELINE = [
   {
     year: 'Range expansion',
     title: 'Broader medical textile catalogue',
-    body: 'The enquiry range covers gauze pads, gauze swabs, gamjee pads, roller bandages, cotton wool, cotton balls, jumbo rolls, ortho rolls, and custom dialysis kit assemblies.',
+    body: 'The enquiry range covers gauze pads, gauze swabs, gamjee pads, roller bandages, cotton wool, cotton balls, ortho rolls, and custom dialysis kit assemblies.',
   },
   {
     year: 'Today',
@@ -679,7 +630,7 @@ export const STANDARDS_TABLE = [
   {
     code: 'IS 2369',
     scope: 'Absorbent cotton wool',
-    products: 'Absorbent cotton wool, jumbo / auto rolls',
+    products: 'Absorbent cotton wool',
     note: 'Specification confirmed per order enquiry.',
   },
   {

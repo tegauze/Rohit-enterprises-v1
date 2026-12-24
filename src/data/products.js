@@ -80,16 +80,6 @@ export const PRODUCT_TECHNICAL_SPECS = {
     shelfLife: 'To be confirmed per packing format',
     standards: 'To be confirmed per buyer specification',
   },
-  'jumbo-rolls': {
-    composition: 'Absorbent cotton bulk roll (specification confirmed at enquiry)',
-    construction: 'Width, roll weight, and winding confirmed per order',
-    sterilization: 'To be confirmed per order (typically non-sterile bulk)',
-    xray: 'Not applicable',
-    edge: 'Wrapped bulk roll',
-    moq: 'Confirmed per quotation',
-    shelfLife: 'To be confirmed per packing format',
-    standards: 'IS 2369 / BP alignment to be confirmed per order',
-  },
   'dialysis-kits': {
     composition: 'Component list defined per approved buyer BOM',
     construction: 'Kit contents, sequence, and pouch layout confirmed per order',

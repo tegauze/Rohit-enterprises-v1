@@ -61,6 +61,40 @@
   text-wrap: pretty;
 }
 
+.about-visual__large {
+  margin-left: auto;
+  margin-right: auto;
+  /* Restrained editorial width: fills the About content width on desktop,
+     centred beneath the timeline text with clear vertical separation. */
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  width: 100%;
+  max-width: 100%;
+}
+
+.about-visual__large img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1175 / 331;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+.about-visual__large figcaption {
+  margin-top: 0.55rem;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 767px) {
+  .about-visual__large {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+}
+
 /* Quality & infrastructure */
 
 .about-quality__table tbody th {
