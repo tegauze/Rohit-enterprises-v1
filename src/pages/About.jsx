@@ -46,7 +46,7 @@ export default function About() {
               We are a Rajapalayam-based converter and supplier of absorbent cotton
               and medical textiles, serving hospitals, distributors, and private-label
               partners across gauze dressings, bandages, cotton wool, cotton balls,
-              jumbo rolls, and custom procedure kits.
+              orthopaedic rolls, and custom procedure kits.
             </p>
           </div>
           <ActionPill variant="primary" to="/products">
@@ -82,6 +82,18 @@ export default function About() {
               </li>
             ))}
           </ol>
+
+          <figure className="about-visual__large">
+            <img
+              src="/images/about-us-large.png"
+              alt="Workers preparing and packing medical textile materials in a production setting"
+              width="1175"
+              height="331"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Production and packing processes in a medical textile setting.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -165,10 +177,11 @@ export default function About() {
           <div className="about-cta__panel">
             <div>
               <p className="eyebrow">Work with us</p>
-              <h2 id="about-cta-title">Review the range, then send your specification.</h2>
+              <h2 id="about-cta-title">Discuss your product requirement.</h2>
               <p>
-                Compare reference SKUs across all {TOTAL_CATEGORIES} categories or
-                share your sizes, ply, packing, and destination port for a quotation.
+                Share your target product, size or ply, packing format, quantity,
+                and destination port so Rohit Enterprises can confirm the specification
+                and available enquiry process.
               </p>
             </div>
             <div className="about-cta__actions">

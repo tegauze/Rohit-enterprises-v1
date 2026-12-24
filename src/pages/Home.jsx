@@ -22,8 +22,6 @@ const HOME_STATS = [
   { value: '2', label: 'Export Ports' },
 ];
 
-const HERO_SHOWCASE_SLUGS = ['gauze-pads', 'gauze-swabs', 'roller-bandages'];
-
 const FEATURED_SLUGS = [
   'gauze-pads',
   'gauze-swabs',
@@ -44,7 +42,7 @@ const CAPABILITIES = [
   {
     number: '02',
     title: 'Absorbent cotton',
-    body: 'Cotton wool rolls, cotton balls, and wide-format jumbo roll supply discussed against buyer specifications.',
+    body: 'Cotton wool rolls and cotton balls discussed against buyer specifications.',
     cta: 'View cotton range',
     to: '/products?category=cotton-bulk',
   },
@@ -84,63 +82,16 @@ function PlusIcon() {
 }
 
 function HeroVisual() {
-  const showcaseProducts = HERO_SHOWCASE_SLUGS.map((slug) =>
-    PRODUCT_BY_SLUG.get(slug),
-  ).filter(Boolean);
-  const [primaryProduct, ...secondaryProducts] = showcaseProducts;
-
   return (
     <div className="home-hero__visual">
-      <div className="home-hero__mosaic" aria-label="Featured verified product photos">
-        {primaryProduct ? (
-          <Link
-            to={`/products/${primaryProduct.slug}`}
-            className="hero-tile hero-tile--primary"
-          >
-            <div className="hero-tile__media">
-              <img
-                src={primaryProduct.image}
-                alt={`${primaryProduct.name} — product photograph`}
-                width="250"
-                height="332"
-                decoding="async"
-              />
-            </div>
-            <div className="hero-tile__meta">
-              <span className="hero-tile__label">{primaryProduct.name}</span>
-              <span className="hero-tile__action" aria-hidden="true">
-                Specs →
-              </span>
-            </div>
-          </Link>
-        ) : null}
-
-        <div className="hero-tile-stack">
-          {secondaryProducts.map((product) => (
-            <Link
-              key={product.slug}
-              to={`/products/${product.slug}`}
-              className="hero-tile hero-tile--secondary"
-            >
-              <div className="hero-tile__media">
-                <img
-                  src={product.image}
-                  alt={`${product.name} — product photograph`}
-                  width="250"
-                  height="332"
-                  decoding="async"
-                />
-              </div>
-              <div className="hero-tile__meta">
-                <span className="hero-tile__label">{product.name}</span>
-                <span className="hero-tile__action" aria-hidden="true">
-                  Specs →
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+      <img
+        className="home-hero__photo"
+        src="/images/home image.webp"
+        alt="Medical clinician working in a clinical treatment area"
+        width="1600"
+        height="1067"
+        decoding="async"
+      />
 
       <dl className="home-hero__data-strip" aria-label="Export and specification summary">
         <div>
